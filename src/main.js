@@ -81,6 +81,7 @@ async function showRanking(scores) {
   view.renderRanking([], 'Cargando clasificación…');
   try {
     const standings = await online.read();
+    // Descarta la respuesta si el jugador ya salió de la clasificación o abrió otra consulta.
     if (request !== rankingRequest) return;
     updateOnlineScores(standings);
     view.renderRanking(standings);

@@ -16,6 +16,7 @@ export function randomFrom(seed) {
 }
 
 export function createWave(number, width) {
+  // El número de oleada se usa como semilla para reproducir la misma formación.
   const random = randomFrom(number);
   const progress = Math.min(1, (number - 1) / 7);
   const pressure = 1 - (1 - progress) ** 2;

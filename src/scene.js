@@ -102,6 +102,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   update(_, delta) {
+    // La simulación avanza en pasos fijos y limita el tiempo que recupera tras un fotograma lento.
     const elapsed = Math.min(delta, 80);
     const { arena, paused, input } = this.controller;
     if (paused) return;

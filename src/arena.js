@@ -63,6 +63,7 @@ export class Arena {
   }
 
   get progress() {
+    // Al reanudar, se empieza la oleada pendiente con la puntuación de la última oleada superada.
     return { completed: this.completed, score: this.checkpointScore };
   }
 

@@ -13,6 +13,7 @@ export const handler = createHandler({
   },
 
   async replace(version, scores) {
+    // Comprueba la versión leída para evitar que dos envíos simultáneos se sobrescriban.
     const condition = version === 0
       ? { ConditionExpression: 'attribute_not_exists(id)' }
       : {

@@ -63,6 +63,7 @@ export class EnemyAttacks {
         .some(type => this.startNext(arena, type));
     }
 
+    // Pausa los disparos normales para dejar espacio a los tres proyectiles del Flanqueador.
     const flankerWaiting = arena.time >= this.readyAt.flanker && arena.enemies.some(enemy => enemy.type === 'flanker');
     if (arena.phase === 'active' && !this.active && !flankerWaiting && arena.time >= this.nextOrdinaryShot) {
       this.fireOrdinaryShot(arena);
