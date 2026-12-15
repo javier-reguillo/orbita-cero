@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b17" />
+    <title>Órbita Cero · Arcade</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <button id="brand" class="brand" type="button" aria-label="Órbita Cero, menú principal"><span class="brand-mark" aria-hidden="true"></span>ÓRBITA CERO</button>
+      <button id="sound" class="utility" type="button" aria-pressed="true">Sonido <span id="sound-state">ON</span></button>
+    </header>
+    <main class="layout">
+      <div class="sidebar">
+        <section id="menu" class="panel" aria-labelledby="title">
+          <h1 id="title">ÓRBITA<br /><em>CERO</em></h1>
+          <p class="intro">Defiende la última órbita. Cada oleada trae una nueva amenaza.</p>
+          <div class="actions">
+            <button id="start" class="primary" type="button"><span aria-hidden="true">▶</span> Jugar</button>
+            <button id="resume-saved" class="secondary" type="button" aria-describedby="saved-progress" hidden>Reanudar partida</button>
+            <p id="saved-progress" class="saved-progress" hidden></p>
+            <button id="scores" class="secondary" type="button"><span class="ranking-icon" aria-hidden="true">▥</span> Top 10 local</button>
+          </div>
+          <div class="controls">
+            <h2>Controles</h2>
+            <div class="control-row"><span><kbd>←</kbd> <kbd>→</kbd></span><span>Mover</span></div>
+            <div class="control-row"><kbd>Espacio</kbd><span>Disparar · mantén pulsado</span></div>
+            <div class="control-row"><kbd>Esc</kbd><span>Pausar</span></div>
+          </div>
+        </section>
+        <section id="playing" class="panel compact" aria-labelledby="playing-title" hidden>
+          <h2 id="playing-title">En partida</h2>
+          <p>Elimina la formación para recuperar tus tres vidas.</p>
+          <div class="battle-intel">
+            <p id="special-count"></p>
+            <p id="attack-notice" role="status" hidden></p>
+          </div>
+          <div id="weapon" class="weapon" hidden></div>
+          <button id="pause" class="secondary" type="button">Pausar <kbd>Esc</kbd></button>
+        </section>
+        <section id="ranking" class="panel compact" aria-labelledby="ranking-title" hidden>
+          <h2 id="ranking-title">Top 10 local</h2>
+          <p id="ranking-empty">Las mejores partidas aparecerán aquí.</p>
+          <table id="score-table" hidden>
+            <thead><tr><th scope="col">#</th><th scope="col">Nombre</th><th scope="col">Oleada<span class="sr-only"> completada</span></th><th scope="col">Puntos</th></tr></thead>
+            <tbody id="score-rows"></tbody>
+          </table>
+          <button id="ranking-back" class="secondary" type="button">Volver al menú</button>
+        </section>
+        <section id="results" class="panel compact" aria-labelledby="results-title" hidden>
+          <h2 id="results-title">Fin de partida</h2>
+          <div class="final-score" id="final-score">0</div>
+          <p id="final-wave"></p>
+          <form id="record" hidden>
+            <label for="initials">Iniciales</label>
+            <div class="record-fields">
+              <input id="initials" name="initials" maxlength="3" required pattern="[A-Za-z0-9]{1,3}" title="De 1 a 3 letras sin tilde o números" autocomplete="off" autocapitalize="characters" placeholder="AAA" />
+              <button class="primary" type="submit">Guardar marca</button>
+            </div>
+            <p id="save-error" role="alert" hidden></p>
+          </form>
+          <div class="actions">
+            <button id="retry" class="secondary" type="button">Volver a jugar</button>
+            <button id="results-back" class="text-button" type="button">Volver al menú</button>
+          </div>
+        </section>
+      </div>
+      <section class="cabinet" aria-label="Campo de juego">
+        <div class="hud">
+          <div><span>Puntos</span><strong id="hud-score">000000</strong></div>
+          <div><span>Oleada</span><strong id="hud-wave">01</strong></div>
+          <div><span>Vidas</span><strong id="hud-lives" class="lives" aria-label="3 vidas">◆ ◆ ◆</strong></div>
+        </div>
+        <div class="viewport">
+          <div id="game" tabindex="-1" role="region" aria-label="Juego. Usa las flechas para moverte y Espacio para disparar."></div>
+          <div class="overlay" id="pause-overlay" hidden>
+            <h2>Pausa</h2>
+            <button id="resume" class="primary" type="button">Continuar</button>
+            <button id="save-progress" class="secondary" type="button">Guardar progreso</button>
+            <p id="progress-feedback" class="progress-feedback" role="status" hidden></p>
+            <button id="quit" class="secondary" type="button">Salir al menú</button>
+          </div>
+        </div>
+        <div class="cabinet-footer"><span id="game-status">En espera</span><span>Récord local <strong id="best">000000</strong></span></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
