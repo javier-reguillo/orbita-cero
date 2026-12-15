@@ -1,0 +1,66 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Top 10 de Orbita Cero
+
+Parameters:
+  WebOrigins:
+    Type: CommaDelimitedList
+    Description: Origenes HTTPS del juego que pueden llamar a la API, sin barra final
+
+Resources:
+  LeaderboardTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+  LeaderboardApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefinitionBody:
+        openapi: '3.0.1'
+        info:
+          title: Orbita Cero leaderboard
+          version: '1.0'
+        paths: {}
+      CorsConfiguration:
+        AllowOrigins: !Ref WebOrigins
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Content-Type]
+
+  Leaderboard:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: lambda.handler
+      Runtime: nodejs24.x
+      Environment:
+        Variables:
+          LEADERBOARD_TABLE: !Ref LeaderboardTable
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem]
+              Resource: !GetAtt LeaderboardTable.Arn
+      Events:
+        ReadScores:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref LeaderboardApi
+            Path: /scores
+            Method: GET
+        SubmitScore:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref LeaderboardApi
+            Path: /scores
+            Method: POST
+
+Outputs:
+  LeaderboardApiUrl:
+    Value: !Sub 'https://${LeaderboardApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
