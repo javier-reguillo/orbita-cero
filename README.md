@@ -1,6 +1,6 @@
 # Órbita Cero
 
-Órbita Cero es un juego arcade de naves para navegador, inspirado en los clásicos de invasores. Defiende la última órbita en oleadas sin fin, esquiva las habilidades de los enemigos y consigue una marca para el Top 10. Está hecho con JavaScript, Phaser y Vite.
+Órbita Cero es un juego arcade de naves para navegador, inspirado en los clásicos de space invaders. Defiende la última órbita en oleadas sin fin de enemigos y consigue una marca para el Top 10. Está hecho con Phaser y js.
 
 **[Jugar a Órbita Cero](https://preview.d1nbqe1f4gh2gx.amplifyapp.com/)**
 
