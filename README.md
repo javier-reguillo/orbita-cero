@@ -1,6 +1,6 @@
 # Órbita Cero
 
-Órbita Cero es un juego arcade de naves para navegador, inspirado en los clásicos de space invaders. Tienes que defender la última órbita en oleadas sin fin. Está hecho con principalmente con Phaser y js.
+Órbita Cero es un juego arcade de naves para navegador, inspirado en los clásicos de invasores. Defiende la última órbita en oleadas sin fin, esquiva las habilidades de los enemigos y consigue una marca para el Top 10. Está hecho con JavaScript, Phaser y Vite.
 
 **[Jugar a Órbita Cero](https://preview.d1nbqe1f4gh2gx.amplifyapp.com/)**
 
@@ -22,13 +22,13 @@
 Usa Node.js 24 y npm. Clona el repositorio e instala las dependencias.
 
 ```sh
-git clone https://github.com/javier-reguillo/space-invaders.git
-cd space-invaders
+git clone https://github.com/javier-reguillo/orbita-cero.git
+cd orbita-cero
 npm ci
 npm run dev
 ```
 
-Abre la dirección que muestra **Vite** en la consola, normalmente `http://localhost:5173/`. En local, el Top 10 funciona con el almacenamiento del navegador, la configuración de AWS es opcional.
+Abre la dirección que muestra Vite en la consola, normalmente `http://localhost:5173/`. En local, el Top 10 funciona con el almacenamiento del navegador. La configuración de AWS es opcional.
 
 ## Estructura del proyecto
 
